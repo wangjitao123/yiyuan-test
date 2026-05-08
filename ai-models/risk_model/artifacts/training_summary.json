@@ -1,0 +1,11 @@
+{
+  "model_name": "anemia-risk-scaffold",
+  "status": "skeleton-only",
+  "features": [
+    "hemoglobin",
+    "white_cell_count",
+    "platelet_count",
+    "tcm_syndrome_score"
+  ],
+  "note": "请在院内脱敏数据集基础上替换为真实训练流程。"
+}
