@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tcm-diagnosis-service
+  namespace: anemia-ai
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tcm-diagnosis-service
+  template:
+    metadata:
+      labels:
+        app: tcm-diagnosis-service
+    spec:
+      containers:
+        - name: tcm-diagnosis-service
+          image: registry.internal/anemia/tcm-diagnosis-service:0.1.0
+          ports:
+            - containerPort: 8002
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tcm-diagnosis-service
+  namespace: anemia-ai
+spec:
+  selector:
+    app: tcm-diagnosis-service
+  ports:
+    - port: 8002
+      targetPort: 8002
